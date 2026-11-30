@@ -5,6 +5,7 @@ date: 2026-11-30
 categories: [devops, jenkins]
 tags: [jenkins, gitops, configuration-as-code, terraform, docker, homelab, ai-assisted-development]
 excerpt: "A config change that skipped review once crash-looped my Jenkins controller over a hundred times. This is how I got there, and a short tour of the starter repo that keeps the whole controller in git."
+syndicate: true
 social:
   linkedin: |-
     My Jenkins controller once crash-looped over a hundred times after a config change skipped review, and CI was down for everything.
@@ -98,4 +99,4 @@ My own controller isn't on this yet. That's the next step, and I'll write it up 
 
 The README is the tour. The docs folder explains the reasoning and has a status page that says what has and hasn't been proven. Both are in [the repo](https://github.com/clusterzer0/jenkins-platform).
 
-AI tools helped draft this post. I edited it and I stand behind it.
+AI tools helped draft this post.
