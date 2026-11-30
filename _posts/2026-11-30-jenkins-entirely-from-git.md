@@ -82,7 +82,7 @@ From then on you work in your own repository. Add a job by committing a file, an
 
 ## How far it's tested
 
-The Docker path is tested end to end on a Mac. The same test on a Linux CI runner has already caught one real bug the Mac hid, and I'm finishing that run.
+The Docker path is tested end to end on a Mac and, since I fixed what the Mac had hidden, on a Linux CI runner too. That turned up three problems, two of them real bugs in the platform. The first release predates those fixes.
 
 ECS was applied once to a real AWS account and torn down, before I moved the controller to the stock image: it came up, served Jenkins, applied a good change, rejected a bad one and rolled back one that failed at apply time. The current shape hasn't been applied there. The other targets, Kubernetes included, pass validation and unit tests against mocked providers, but I haven't applied them to a real account or cluster, so treat them as unproven. I've run the template end to end on a Mac and on a Linux machine, and on the Linux one from the published repositories and the real release, then torn it down.
 
