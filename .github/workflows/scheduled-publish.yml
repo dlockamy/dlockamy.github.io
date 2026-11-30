@@ -1,13 +1,14 @@
-# Publish one armed pull request (the ticket-scope post) on its day, after the monorepo post is live.
+# Publish one armed pull request (the Jenkins post, PR 31) on its day, then cross-post it.
 # Merges the PR, rebuilds the site and starts the cross-post. See .github/scheduled-publish/.
 # Cancel: remove the 'scheduled-publish' label from the PR, or delete this workflow.
 name: Scheduled publish
 
 on:
   schedule:
-    # 14:00 UTC is 09:00 US Eastern (standard time) on 9, 10 and 11 November. The 10th and 11th are retries
-    # for when the monorepo post is not live yet; the script does nothing once the PR is merged.
-    - cron: "0 14 9-11 11 *"
+    # 14:07 UTC is 09:07 US Eastern (standard time) on Mon 30 Nov, the same slot as the 23 Nov social post.
+    # The later runs the same day are retries: GitHub often starts a scheduled job hours late, and the script
+    # does nothing once the PR is merged.
+    - cron: "7 14,16,18,20 30 11 *"
   workflow_dispatch:
     inputs:
       dry_run:
