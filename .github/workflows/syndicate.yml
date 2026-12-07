@@ -5,6 +5,7 @@
 # Actions page ("Re-run failed jobs") without re-posting the others. A platform whose
 # secrets are not set is skipped with a warning, so this is safe before any token exists.
 name: Syndicate new posts
+run-name: ${{ github.workflow }}${{ inputs.schedule_id && format(' [{0}]', inputs.schedule_id) || '' }}${{ inputs.dry_run && ' (dry run)' || '' }}
 
 on:
   push:
@@ -27,6 +28,10 @@ on:
         description: "Dry run: show exactly what would be posted, post nothing"
         type: boolean
         default: true
+      schedule_id:
+        description: "Set by Jenkins (.jenkins/dispatch_due.py) so it can tell the run happened; leave blank"
+        required: false
+        default: ""
 
 permissions:
   contents: read

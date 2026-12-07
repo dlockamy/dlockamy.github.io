@@ -7,6 +7,7 @@ cd "$(dirname "$0")/../.."
 # shellcheck source=config.env
 . .github/scheduled-publish/config.env
 DRY_RUN="${DRY_RUN:-1}"
+PR_NUMBER="${PR_OVERRIDE:-$PR_NUMBER}"
 REPO="${GITHUB_REPOSITORY:-dlockamy/dlockamy.github.io}"
 say() { echo "scheduled-publish: $*"; }
 act() { if [ "$DRY_RUN" = 1 ]; then say "[dry run] would run: $*"; else "$@"; fi; }

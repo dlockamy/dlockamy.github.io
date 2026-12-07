@@ -39,3 +39,5 @@ exclude:
   - .git
   - dlockamy-jekyll/
   - drafts/   # working notes for unpublished posts; never served
+  - Jenkinsfile
+  - Jenkinsfile.release

@@ -1,0 +1,50 @@
+// Starts the blog's scheduled GitHub workflows on time (publish an armed PR, cross-post a post).
+// GitHub's own cron ran this repo's schedules 6 to 15 hours late, and once not at all; a workflow_dispatch
+// starts within seconds. So Jenkins keeps the clock: every 10 minutes on master it runs
+// .jenkins/dispatch_due.py against .jenkins/schedule.txt. The workflows themselves (and their secrets)
+// stay in GitHub Actions. See .jenkins/README.md.
+//
+// Discovered by Sol's `dlockamy.release` organization folder (scriptPath Jenkinsfile.release); nothing to
+// configure in Jenkins. On any branch other than master (a PR) it only checks the schedule and says what it
+// would do: no cron, no dispatch.
+def onMaster = env.BRANCH_NAME == 'master'
+
+properties([
+  buildDiscarder(logRotator(numToKeepStr: '300')),
+  disableConcurrentBuilds(),
+] + (onMaster ? [pipelineTriggers([cron('H/10 * * * *')])] : []))
+
+pipeline {
+  agent { label 'linux-build' }
+  options { timeout(time: 5, unit: 'MINUTES') }
+
+  stages {
+    stage('Test') {
+      agent { docker { image 'python:3.12-slim'; reuseNode true } }
+      when { not { branch 'master' } }
+      steps {
+        sh 'python3 -m unittest discover -s .jenkins -p "test_*.py" -v'
+      }
+    }
+
+    stage('Dispatch due workflows') {
+      agent { docker { image 'python:3.12-slim'; reuseNode true } }
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'github-token', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+          script {
+            def rc = sh(returnStatus: true, script: "python3 .jenkins/dispatch_due.py ${onMaster ? '' : '--dry-run'}")
+            if (rc == 3) {
+              unstable('A scheduled entry was missed (see the log). Edit or remove its line in .jenkins/schedule.txt.')
+            } else if (rc != 0) {
+              error("dispatch_due.py exited ${rc}")
+            }
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    always { cleanWs() }
+  }
+}
