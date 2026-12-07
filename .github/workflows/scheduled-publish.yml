@@ -1,6 +1,6 @@
 # Publish one armed pull request on its day, then cross-post it.
 # Merges the PR, rebuilds the site and starts the cross-post. See .github/scheduled-publish/.
-# Cancel: remove the 'scheduled-publish' label from the PR, or delete this workflow.
+# Cancel: remove the 'scheduled-publish' label from the PR, or remove its line from .jenkins/schedule.txt.
 name: Scheduled publish
 run-name: ${{ github.workflow }}${{ inputs.schedule_id && format(' [{0}]', inputs.schedule_id) || '' }}${{ inputs.dry_run && ' (dry run)' || '' }}
 
