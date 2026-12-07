@@ -1,0 +1,60 @@
+// Starts the blog's scheduled GitHub workflows on time (publish an armed PR, cross-post a post).
+// GitHub's own cron ran this repo's schedules 6 to 15 hours late, and once not at all; a workflow_dispatch
+// starts within seconds. So Jenkins keeps the clock: every 10 minutes on master it runs
+// .jenkins/dispatch_due.py against .jenkins/schedule.txt. The workflows themselves (and their secrets)
+// stay in GitHub Actions. See .jenkins/README.md.
+//
+// Discovered by Sol's `dlockamy.release` organization folder (scriptPath Jenkinsfile.release); nothing to
+// configure in Jenkins. On any branch other than master (a PR) it only checks the schedule and says what it
+// would do: no cron, no dispatch.
+def onMaster = env.BRANCH_NAME == 'master'
+
+properties([
+  buildDiscarder(logRotator(numToKeepStr: '300')),
+  disableConcurrentBuilds(),
+] + (onMaster ? [pipelineTriggers([cron('H/10 * * * *')])] : []))
+
+// python:3.12-slim pinned by digest (2026-12-07): the master job runs every 10 minutes with a GitHub token in
+// the container. To update: look up the current 3.12-slim index digest and replace it below.
+
+pipeline {
+  agent { docker { image 'python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016'; label 'linux-build' } }
+  options { timeout(time: 5, unit: 'MINUTES') }
+
+  stages {
+    stage('Test') {
+      when { beforeAgent true; not { branch 'master' } }
+      steps {
+        sh 'python3 -m unittest discover -s .jenkins -p "test_*.py" -v'
+      }
+    }
+
+    // On master: dispatch what is due, with the token. Elsewhere (a PR): a dry run with no token bound, which
+    // checks the schedule and lists due lines but cannot tell which already ran.
+    stage('Dispatch due workflows') {
+      steps {
+        script {
+          def run = { String args ->
+            def rc = sh(returnStatus: true, script: "python3 .jenkins/dispatch_due.py ${args}")
+            if (rc == 3) {
+              unstable('A scheduled entry was missed (see the log). Edit or remove its line in .jenkins/schedule.txt.')
+            } else if (rc != 0) {
+              error("dispatch_due.py exited ${rc} (see the log; other lines were still processed)")
+            }
+          }
+          if (onMaster) {
+            withCredentials([usernamePassword(credentialsId: 'github-token', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+              run('')
+            }
+          } else {
+            run('--dry-run')
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    always { cleanWs() }
+  }
+}

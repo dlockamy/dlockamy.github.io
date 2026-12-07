@@ -1,0 +1,18 @@
+# When to start the blog's GitHub workflows. Read by .jenkins/dispatch_due.py, which Sol's Jenkins runs every
+# 10 minutes (Jenkinsfile.release). Each line is dispatched once, within about 10 minutes of its time.
+#
+#   TIME (ISO 8601 with UTC offset)   WORKFLOW FILE            INPUTS (key=value ...)
+#
+# Use -05:00 for US Eastern standard time (Nov to Mar) and -04:00 for daylight time.
+# Every line must say dry_run=false (really posts) or dry_run=true (a test). Do not set schedule_id; the script does.
+# A dry_run=true line is dispatched once, like any other.
+# A line is skipped once it is more than 6 hours late (reported as MISSED) and ignored after 7 days.
+# Editing a line gives it a new id, so an edited line that already ran will run again.
+#
+# Publish an armed PR (merges it, rebuilds the site, then cross-posts it):
+#   2026-12-08T09:07-05:00  scheduled-publish.yml  pr=33 dry_run=false
+# Cross-post an existing post, optionally a named variant of its social text:
+#   2026-12-10T09:07-05:00  syndicate.yml  post=_posts/2026-12-07-ai-dreaming-about-my-notes.md variant=c dry_run=false
+
+# First live check of the Jenkins dispatcher (2026-12-07): a DRY RUN of the cross-post, which posts nothing.
+2026-12-07T17:15-05:00  syndicate.yml  post=_posts/2026-12-07-ai-dreaming-about-my-notes.md dry_run=true

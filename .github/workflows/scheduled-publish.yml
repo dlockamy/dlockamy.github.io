@@ -1,20 +1,26 @@
-# Publish one armed pull request (the AI dreaming post, PR 33) on its day, then cross-post it.
+# Publish one armed pull request on its day, then cross-post it.
 # Merges the PR, rebuilds the site and starts the cross-post. See .github/scheduled-publish/.
-# Cancel: remove the 'scheduled-publish' label from the PR, or delete this workflow.
+# Cancel: remove the 'scheduled-publish' label from the PR, or remove its line from .jenkins/schedule.txt.
 name: Scheduled publish
+run-name: ${{ github.workflow }}${{ inputs.schedule_id && format(' [{0}]', inputs.schedule_id) || '' }}${{ inputs.dry_run && ' (dry run)' || '' }}
 
 on:
-  schedule:
-    # 14:07 UTC is 09:07 US Eastern (standard time) on Mon 7 Dec, the same slot as the earlier scheduled posts.
-    # The later runs the same day are retries: GitHub often starts a scheduled job hours late, and the script
-    # does nothing once the PR is merged.
-    - cron: "7 14,16,18,20 7 12 *"
+  # No GitHub cron: it ran 6 to 15 hours late. Sol's Jenkins starts this on time from .jenkins/schedule.txt
+  # (Jenkinsfile.release). It can also be started by hand from the Actions tab.
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Dry run: read and report only"
         type: boolean
         default: true
+      pr:
+        description: "PR number to publish (blank = PR_NUMBER in .github/scheduled-publish/config.env)"
+        required: false
+        default: ""
+      schedule_id:
+        description: "Set by Jenkins (.jenkins/dispatch_due.py) so it can tell the run happened; leave blank"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -35,5 +41,6 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          PR_OVERRIDE: ${{ inputs.pr }}
         run: .github/scheduled-publish/publish.sh
