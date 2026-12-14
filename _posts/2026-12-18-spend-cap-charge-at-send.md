@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "A spending cap that only counts successes isn't a cap"
-date: 2026-12-14
+date: 2026-12-18
 categories: [ai, benixos]
 tags: [ai-agents, benixos, code-review, local-ai, budgets, ai-assisted-development]
 excerpt: "I'm building a runtime that lets AI agents run jobs across the machines in my lab. A reviewer found that a paid request that failed after it was sent never counted against the budget."
