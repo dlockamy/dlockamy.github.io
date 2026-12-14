@@ -5,6 +5,7 @@ date: 2026-12-14
 categories: [infrastructure, benixos]
 tags: [firewall, ufw, docker, iptables, homelab, security, ai-assisted-development]
 excerpt: "I turned on a firewall on a remote server that runs Docker, with a timer that undoes it unless I confirm. Eight of eight probes from another machine came out right. The catch is that ufw alone would not have closed the Docker ports."
+image: /images/firewall-on-docker-ports-open.png
 syndicate: true
 social:
   linkedin: |-
