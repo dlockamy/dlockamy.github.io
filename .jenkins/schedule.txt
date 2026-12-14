@@ -16,3 +16,6 @@
 
 # First live check of the Jenkins dispatcher (2026-12-07): a DRY RUN of the cross-post, which posts nothing.
 2026-12-07T17:15-05:00  syndicate.yml  post=_posts/2026-12-07-ai-dreaming-about-my-notes.md dry_run=true
+
+# Mon 14 Dec 2026: "A spending cap that only counts successes isn't a cap" (PR 37). Needs the scheduled-publish label on PR 37.
+2026-12-14T09:07-05:00  scheduled-publish.yml  pr=37 dry_run=false
