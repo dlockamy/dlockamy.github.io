@@ -5,9 +5,10 @@ date: 2026-12-21
 categories: [devops, ci-cd]
 tags: [jenkins, github-actions, harness, ci-cd, benchmarks, self-hosted]
 excerpt: "I put Jenkins, GitHub Actions runners and Harness on one machine: a translation table for Jenkins users, then what the numbers said on a small service and on a real 24-minute Rust build."
+image: /images/ci-three-tools-real-build.png
 author: Douglas Lockamy
 ai_assisted: true
-# syndicate: [linkedin, bluesky, mastodon]   # opt-in; uncomment to cross-post on merge
+syndicate: [linkedin, bluesky, mastodon]
 social:
   linkedin: |-
     I wanted to know how much of a Jenkins host GitHub Actions self-hosted runners could replace, so I put Jenkins, Actions and Harness on one machine and timed them.
@@ -16,9 +17,9 @@ social:
 
     The post has a translation table for Jenkins users, the numbers, and what it took to get each tool running. One home-lab VM and small samples, so treat them as leads.
   bluesky: |-
-    Put Jenkins, GitHub Actions runners and Harness on one machine. Small service: Harness added about 16 s of per-step overhead. Real 24-minute Rust CI: within 2% of Jenkins, and a cache made the biggest difference. Translation table, numbers and setup pain in the post.
+    Put Jenkins, Actions runners and Harness on one machine. Small service: Harness added about 16 s of per-step overhead. Real 24-minute Rust CI: within 2% of Jenkins, and a cache made the biggest difference. Table, numbers and setup pain in the post.
   mastodon: |-
-    Put Jenkins, GitHub Actions runners and Harness on one machine. Small service: Harness added about 16 s of per-step overhead. Real 24-minute Rust CI: within 2% of Jenkins, and a cache made the biggest difference. Translation table, numbers and setup pain in the post.
+    Put Jenkins, Actions runners and Harness on one machine. Small service: Harness added about 16 s of per-step overhead. Real 24-minute Rust CI: within 2% of Jenkins, and a cache made the biggest difference. Table, numbers and setup pain in the post.
 ---
 
 I started with a practical question: how much of a Jenkins host could GitHub Actions self-hosted runners replace? Harness was already on my list, since I use it at work and tried it at home, so I added it. Opinions are cheap, so I put all three tools on one machine and timed them.
