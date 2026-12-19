@@ -25,3 +25,8 @@
 2026-12-16T09:07-05:00  syndicate.yml  post=_posts/2026-11-16-benixos-running-on-four-machines.md variant=b platforms=bluesky,mastodon dry_run=false
 # Fri: "A spending cap that only counts successes isn't a cap" (PR 37; needs the scheduled-publish label).
 2026-12-18T09:07-05:00  scheduled-publish.yml  pr=37 dry_run=false
+
+# Three CI Tools on One Host (PR 40): a dry run on Sunday evening, then the real publish on Monday morning.
+# Arm PR 40 first (the scheduled-publish label). Remove these two lines, or the label, to cancel.
+2026-12-20T18:00-05:00  scheduled-publish.yml  pr=40 dry_run=true
+2026-12-21T09:07-05:00  scheduled-publish.yml  pr=40 dry_run=false
