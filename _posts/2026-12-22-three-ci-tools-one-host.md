@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Three CI Tools on One Host"
-date: 2026-12-21
+date: 2026-12-22
 categories: [devops, ci-cd]
 tags: [jenkins, github-actions, harness, ci-cd, benchmarks, self-hosted]
 excerpt: "I put Jenkins, GitHub Actions runners and Harness on one machine: a translation table for Jenkins users, then what the numbers said on a small service and on a real 24-minute Rust build."
