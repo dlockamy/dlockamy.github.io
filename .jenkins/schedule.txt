@@ -26,7 +26,5 @@
 # Fri: "A spending cap that only counts successes isn't a cap" (PR 37; needs the scheduled-publish label).
 2026-12-18T09:07-05:00  scheduled-publish.yml  pr=37 dry_run=false
 
-# Three CI Tools on One Host (PR 40): a dry run on Sunday evening, then the real publish on Monday morning.
-# Arm PR 40 first (the scheduled-publish label). Remove these two lines, or the label, to cancel.
-2026-12-20T18:00-05:00  scheduled-publish.yml  pr=40 dry_run=true
-2026-12-21T09:07-05:00  scheduled-publish.yml  pr=40 dry_run=false
+# Three CI Tools on One Host (PR 40): published by hand 2026-12-22 12:55 ET, because the Jenkins dispatcher was starved and both lines
+# (Sun 18:00 dry run, Mon 09:07 publish) were never dispatched. Lines removed so they are not reported MISSED.
