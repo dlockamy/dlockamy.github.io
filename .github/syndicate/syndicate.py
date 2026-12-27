@@ -446,7 +446,8 @@ def fetch_image(p: Post, http) -> Optional[tuple]:
 
 def _linkedin_host(url: str) -> bool:
     u = urllib.parse.urlparse(url)
-    return u.scheme == "https" and (u.hostname or "").endswith("linkedin.com")
+    host = (u.hostname or "").lower()
+    return u.scheme == "https" and (host == "linkedin.com" or host.endswith(".linkedin.com"))
 
 
 def upload_linkedin_image(img: tuple, env, http, sleep=time.sleep) -> Optional[str]:

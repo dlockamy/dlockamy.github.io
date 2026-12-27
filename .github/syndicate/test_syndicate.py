@@ -710,12 +710,14 @@ class LinkedInImageTests(unittest.TestCase):
         self.assertNotIn("thumbnail", self.posts_body(http)[0]["content"]["article"])
 
     def test_the_token_is_never_sent_to_an_upload_url_that_is_not_linkedins(self):
-        evil = {"value": {"uploadUrl": "https://evil.example/up", "image": "urn:li:image:C123"}}
-        ident, http, out = self.run_flow(Resp(200, content=PNG), Resp(200, evil), self.CREATED)
-        self.assertEqual(ident, "urn:li:share:99")
-        self.assertFalse([c for c in http.calls if c[0] == "put"])
-        self.assertNotIn("thumbnail", self.posts_body(http)[0]["content"]["article"])
-        self.assertIn("::warning::", out)
+        for bad_url in ("https://evil.example/up", "https://evil-linkedin.com/up", "https://notlinkedin.com/up"):
+            with self.subTest(bad_url=bad_url):
+                evil = {"value": {"uploadUrl": bad_url, "image": "urn:li:image:C123"}}
+                ident, http, out = self.run_flow(Resp(200, content=PNG), Resp(200, evil), self.CREATED)
+                self.assertEqual(ident, "urn:li:share:99")
+                self.assertFalse([c for c in http.calls if c[0] == "put"])
+                self.assertNotIn("thumbnail", self.posts_body(http)[0]["content"]["article"])
+                self.assertIn("::warning::", out)
 
     def test_an_upload_target_over_plain_http_is_refused_too(self):
         plain = {"value": {"uploadUrl": "http://www.linkedin.com/up", "image": "urn:li:image:C123"}}
